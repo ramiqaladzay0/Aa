@@ -1,0 +1,39 @@
+
+workflows:
+  focus30-ios:
+    name: FOCUS 30 - iOS IPA
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.rami.focus30
+      node: v22.11.0
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Install dependencies
+        script: npm install
+
+      - name: Generate iOS project
+        script: npx expo prebuild --platform ios --clean
+
+      - name: Install CocoaPods
+        script: cd ios && pod install
+
+      - name: Apply signing
+        script: xcode-project use-profiles
+
+      - name: Build IPA
+        script: |
+          WORKSPACE=$(find ios -maxdepth 1 -name "*.xcworkspace" -print -quit)
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/$WORKSPACE" \
+            --scheme "$SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
