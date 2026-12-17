@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "FOCUS 30",
+    "slug": "focus30-rami",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#08090d",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rami.focus30",
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "FOCUS 30 uses reminders to help you return to studying."
+      }
+    },
+    "plugins": [
+      ["expo-notifications", {"sounds": ["./assets/focus-alert.wav"]}]
+    ],
+    "extra": {"eas": {"projectId": "REPLACE_WITH_YOUR_EAS_PROJECT_ID"}}
+  }
+}
