@@ -1,6 +1,6 @@
 workflows:
   focus30-ios:
-    name: FOCUS 30 - iOS Unsigned Build
+    name: FOCUS 30 - iOS Unsigned IPA
     max_build_duration: 120
     environment:
       node: v22.11.0
@@ -26,6 +26,13 @@ workflows:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             build
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH=$(find ios/build/Release-iphoneos -name "*.app" -print -quit)
+          mkdir -p build/ios/ipa/Payload
+          cp -R "$APP_PATH" build/ios/ipa/Payload/
+          cd build/ios/ipa
+          zip -r -y focus30.ipa Payload
     artifacts:
+      - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
-      - ios/build/Release-iphoneos/*.app
